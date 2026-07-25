@@ -94,7 +94,7 @@ export default function ApiKeyModal({ isOpen, onClose, apiKey, onSaveApiKey }) {
             </div>
             <p className="mt-1.5 text-[11px] text-slate-400 flex items-center gap-1">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 inline" />
-              Stored locally in your browser session. Never transmitted to third-party servers.
+              Stored locally in your browser session. Built-in rate-limit auto-failover active.
             </p>
           </div>
 
