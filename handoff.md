@@ -3,18 +3,11 @@
 ## Executive Summary
 The Singapore GCE A-Level H2 Mathematics (9758), H2 Physics (9749), and H2 Chemistry (9729) Question Paper Generator & AI Grader is fully built, verified, and ready for deployment.
 
-## Completed Milestones
-- [x] Architectural planning and `/grill-me` requirement alignment.
-- [x] Implementation plan approval by user.
-- [x] Installed dependencies (`katex`, `lucide-react`, `@google/genai`, `jspdf`, `html2canvas`).
-- [x] Built core libraries (`lib/syllabusData.js`, `lib/difficultyScaler.js`, `lib/gemini.js`).
-- [x] Built UI components (`Navbar`, `ApiKeyModal`, `TopicSelector`, `PaperConfigPanel`, `PaperViewer`, `AiGrader`, `FormulaBooklet`).
-- [x] Built dashboard in `pages/index.js` and styling in `styles/globals.css`.
-- [x] Security audit (`snyk_code_scan`) passed with 0 issues.
-- [x] Created `walkthrough.md` documentation.
+## Active Model Routing Pool (`lib/gemini.js`)
+`gemini-2.5-flash` $\longrightarrow$ `gemini-2.0-flash` $\longrightarrow$ `gemini-1.5-flash` $\longrightarrow$ `gemini-1.5-flash-8b` $\longrightarrow$ `gemini-1.5-pro-latest`
 
-## Running the Application
-```bash
-npm run dev
-```
-Open `http://localhost:3000` to interact with the application.
+## Features & Verification
+- Automatic failover for `404`, `429` (high demand), `503`, and `500` server errors.
+- Exponential backoff with random jitter.
+- SAST Security scan (`snyk_code_scan`): 0 vulnerabilities.
+- All unit tests verified via `scratch/test_components.js`.
