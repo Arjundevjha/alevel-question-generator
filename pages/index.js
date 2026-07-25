@@ -29,8 +29,11 @@ export default function Home() {
   const [currentPaper, setCurrentPaper] = useState(null);
   const [savedPapers, setSavedPapers] = useState([]);
 
+  const [mounted, setMounted] = useState(false);
+
   // Load API Key & saved papers from localStorage on mount
   useEffect(() => {
+    setMounted(true);
     if (typeof window !== "undefined") {
       const storedKey = localStorage.getItem("GEMINI_API_KEY");
       if (storedKey) setApiKey(storedKey);
@@ -230,7 +233,7 @@ export default function Home() {
               )}
 
               {/* Saved Papers History Drawer */}
-              {savedPapers.length > 0 && (
+              {mounted && savedPapers.length > 0 && (
                 <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-3">
                   <div className="flex items-center justify-between pb-2 border-b border-slate-800">
                     <div className="flex items-center space-x-2 text-xs font-bold uppercase tracking-wider text-slate-300">
