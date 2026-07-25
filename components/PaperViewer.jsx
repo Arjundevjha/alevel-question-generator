@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Printer, Download, Eye, EyeOff, BookOpen, CheckCircle, HelpCircle, ArrowLeft, RefreshCw, FileText } from "lucide-react";
 import katex from "katex";
-import "katex/dist/katex.min.css";
 
 // Helper component to render KaTeX math safely in strings
 export function MathText({ text }) {
