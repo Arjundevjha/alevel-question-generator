@@ -1,14 +1,10 @@
 # Session Handoff & Project State
 
 ## Executive Summary
-The Singapore GCE A-Level H2 Mathematics (9758), H2 Physics (9749), and H2 Chemistry (9729) Question Paper Generator & AI Grader is fully built, verified, and tested with 100% question generation success across all subjects.
+The Singapore GCE A-Level H2 Mathematics (9758), H2 Physics (9749), and H2 Chemistry (9729) Question Paper Generator & AI Grader has been enhanced to enforce strict, realistic topic compliance and question distribution.
 
-## Active Model Routing & Fallback Pool (`lib/gemini.js`)
-`gemini-2.5-flash` $\longrightarrow$ `gemini-2.0-flash` $\longrightarrow$ `gemini-1.5-flash` $\longrightarrow$ `gemini-2.5-pro` $\longrightarrow$ `gemini-2.0-flash-lite` $\longrightarrow$ `Guaranteed SEAB Synthetic Fallback Engine`
-
-## Verification & Status
-- **H2 Math (9758) Paper Generation**: Verified 100% success.
-- **H2 Physics (9749) Paper Generation**: Verified 100% success (with SVG diagrams).
-- **H2 Chemistry (9729) Paper Generation**: Verified 100% success (with Electrochemistry SVG diagrams).
-- **SAST Security Scan (`snyk_code_scan`)**: 0 vulnerabilities.
-- **Goal Status**: Fully Achieved.
+## Key Fixes Implemented
+- **Strict Topic Filtering**: Unselected topics (e.g. Differential Equations) are strictly excluded unless explicitly selected.
+- **Dedicated Graph Sketching**: When Functions & Graphs (`func_graphs` or `func_mapping`) is selected, a dedicated question testing rational curves, asymptotes ($x=a$, $y=mx+c$), turning points, and graph sketches is guaranteed.
+- **Realistic Marks Distribution**: 25-mark papers are divided into 3-4 distinct multi-part questions (e.g. Q1: 9M, Q2: 8M, Q3: 10M) covering 100% of selected topics.
+- **Verification**: Verified via test simulation in `scratch/test_paper_generation.js`.
