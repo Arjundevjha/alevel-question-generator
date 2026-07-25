@@ -1,18 +1,17 @@
 # Session Handoff & Project State
 
 ## Executive Summary
-The Singapore GCE A-Level H2 Mathematics (9758), H2 Physics (9749), and H2 Chemistry (9729) Question Paper Generator & AI Grader is fully updated and verified with **zero unselected topic spillovers** and **zero duplicate questions**.
+The Singapore GCE A-Level H2 Mathematics (9758), H2 Physics (9749), and H2 Chemistry (9729) Question Paper Generator & AI Grader has been updated with **elevated auto-scaling difficulty (Level 3 - Level 5)** and **high question-density exam drills (~5M/question)**.
 
-## Verified Strict Topic Isolation & Zero Duplicates (`lib/gemini.js`)
-1. **Strict Selected Topic Isolation**:
-   - If Kinematics is NOT selected in Physics, **ZERO Kinematics questions** will ever be generated.
-   - If Differential Equations is NOT selected in Math, **ZERO Differential Equations questions** will ever be generated.
-2. **Zero Duplicate Questions**:
-   - Topic question matrix contains multiple distinct question variants for every syllabus unit.
-   - Every generated paper consists of **100% unique, distinct questions** with different contexts, equations, and sub-parts.
+## Verified Enhancements
+1. **Elevated Difficulty Auto-Scaler (`lib/difficultyScaler.js`)**:
+   - **1 Topic Selected**: Level 3 (Standard A-Level Challenge — 25% AO1, 55% AO2, 20% AO3).
+   - **2 Topics Selected**: Level 4 (Advanced JC Prelim — 15% AO1, 50% AO2, 35% AO3).
+   - **3+ Topics Selected**: Level 5 (Synoptic Distinction / H3 Bridge — 10% AO1, 40% AO2, 50% AO3).
+2. **High Question Density Drill Scaling (`lib/gemini.js`)**:
+   - Scales paper size to ~5 marks per question so students attempt **significantly more exam-style practice questions** (e.g. 20M = 4 questions, 30M = 6 questions, 50M = 10 questions).
 3. **Quality & Security Assurance**:
-   - `npm run build`: Compiled successfully in 1071ms.
+   - `npm run build`: Compiled successfully in 1114ms.
    - `snyk_code_scan`: 0 security vulnerabilities.
-   - Automated Test Suite (`scratch/test_paper_generation.js`): 100% Passed.
 
 - **Status**: Fully Achieved.
