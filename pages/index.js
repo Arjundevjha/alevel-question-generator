@@ -161,24 +161,39 @@ export default function Home() {
 
         {/* Main Content Area */}
         <main className="flex-1 max-w-7xl w-full mx-auto px-4 lg:px-8 py-6 space-y-6">
-          {/* Quick Info & Formula Booklet Trigger Banner */}
-          <div className="no-print bg-gradient-to-r from-blue-900/30 via-indigo-900/30 to-purple-900/30 border border-indigo-500/20 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-lg">
-            <div className="flex items-center space-x-3 text-xs">
-              <div className={`px-2.5 py-1 rounded-lg font-bold ${currentSubjectData.badgeColor}`}>
-                {currentSubjectData.code}
-              </div>
-              <p className="text-slate-300">
-                <strong className="text-white">{currentSubjectData.title}:</strong> {currentSubjectData.description}
-              </p>
-            </div>
+          {/* Hero Banner with Modern Aesthetics */}
+          <div className="relative overflow-hidden bg-gradient-to-r from-slate-900 via-indigo-950/60 to-slate-900 border border-slate-800/90 rounded-3xl p-6 sm:p-8 shadow-2xl">
+            <div className="absolute top-0 right-0 -mt-8 -mr-8 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute bottom-0 left-1/3 -mb-8 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
 
-            <button
-              onClick={() => setIsFormulaBookletOpen(true)}
-              className="px-3.5 py-1.5 text-xs font-semibold text-indigo-300 bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/30 rounded-xl transition-all flex items-center space-x-1.5 shrink-0"
-            >
-              <BookOpen className="w-3.5 h-3.5" />
-              <span>Open Data Booklet / MF26 Reference</span>
-            </button>
+            <div className="relative flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+              <div className="space-y-2 max-w-2xl">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className={`px-3 py-1 rounded-full text-xs font-extrabold font-mono tracking-wider uppercase ${currentSubjectData.badgeColor} shadow-sm`}>
+                    SEAB Syllabus {currentSubjectData.code}
+                  </span>
+                  <span className="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">
+                    Singapore GCE A-Level
+                  </span>
+                </div>
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight">
+                  {currentSubjectData.title} <span className="bg-gradient-to-r from-blue-400 via-indigo-300 to-purple-400 bg-clip-text text-transparent">Question Generator & AI Grader</span>
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  {currentSubjectData.description} Select syllabus topics below to automatically scale synoptic question difficulty, render official exam booklets with KaTeX math & SVG diagrams, and mark student answer sheets with Gemini AI.
+                </p>
+              </div>
+
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full md:w-auto shrink-0">
+                <button
+                  onClick={() => setIsFormulaBookletOpen(true)}
+                  className="px-4 py-2.5 text-xs font-bold text-slate-200 bg-slate-800/90 hover:bg-slate-700/90 border border-slate-700/80 rounded-xl transition-all shadow-md flex items-center justify-center space-x-2"
+                >
+                  <BookOpen className="w-4 h-4 text-indigo-400" />
+                  <span>Data Booklet / MF26</span>
+                </button>
+              </div>
+            </div>
           </div>
 
           {/* TAB 1: Paper Builder */}
